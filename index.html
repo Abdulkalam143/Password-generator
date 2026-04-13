@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PassForge — Password Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Animated background grid -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <main class="container">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="lock-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+      <div>
+        <h1 class="app-title">PassForge</h1>
+        <p class="app-subtitle">Cryptographically secure passwords</p>
+      </div>
+    </header>
+
+    <!-- Card -->
+    <div class="card">
+
+      <!-- Password Output -->
+      <section class="password-output-section" aria-label="Generated password">
+        <div class="password-display-wrapper">
+          <div class="password-display" id="passwordDisplay" role="textbox" aria-readonly="true" aria-label="Generated password">
+            <span class="password-text" id="passwordText">Click generate below</span>
+          </div>
+          <!-- Copy Button -->
+          <button class="copy-btn" id="copyBtn" aria-label="Copy password to clipboard" title="Copy to clipboard" disabled>
+            <span class="copy-icon copy-icon--default" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </span>
+            <span class="copy-icon copy-icon--success" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </span>
+          </button>
+        </div>
+
+        <!-- Strength Indicator -->
+        <div class="strength-bar-container" aria-label="Password strength">
+          <div class="strength-segments">
+            <div class="strength-seg" id="seg1"></div>
+            <div class="strength-seg" id="seg2"></div>
+            <div class="strength-seg" id="seg3"></div>
+            <div class="strength-seg" id="seg4"></div>
+          </div>
+          <span class="strength-label" id="strengthLabel">—</span>
+        </div>
+      </section>
+
+      <div class="divider"></div>
+
+      <!-- Controls -->
+      <section class="controls-section" aria-label="Password options">
+
+        <!-- Length Slider -->
+        <div class="control-group">
+          <div class="control-label-row">
+            <label for="lengthSlider" class="control-label">Password Length</label>
+            <span class="length-value" id="lengthValue">12</span>
+          </div>
+          <div class="slider-track-wrapper">
+            <input
+              type="range"
+              id="lengthSlider"
+              class="slider"
+              min="4"
+              max="20"
+              value="12"
+              aria-label="Password length"
+            />
+            <div class="slider-fill" id="sliderFill"></div>
+          </div>
+          <div class="slider-labels">
+            <span>4</span>
+            <span>20</span>
+          </div>
+        </div>
+
+        <!-- Character Options -->
+        <div class="control-group">
+          <p class="control-label">Character Types</p>
+          <div class="checkbox-grid">
+
+            <label class="checkbox-card" for="optUppercase">
+              <input type="checkbox" id="optUppercase" checked />
+              <span class="checkbox-indicator" aria-hidden="true"></span>
+              <span class="checkbox-content">
+                <span class="checkbox-title">Uppercase</span>
+                <span class="checkbox-sample">A – Z</span>
+              </span>
+            </label>
+
+            <label class="checkbox-card" for="optLowercase">
+              <input type="checkbox" id="optLowercase" checked />
+              <span class="checkbox-indicator" aria-hidden="true"></span>
+              <span class="checkbox-content">
+                <span class="checkbox-title">Lowercase</span>
+                <span class="checkbox-sample">a – z</span>
+              </span>
+            </label>
+
+            <label class="checkbox-card" for="optNumbers">
+              <input type="checkbox" id="optNumbers" checked />
+              <span class="checkbox-indicator" aria-hidden="true"></span>
+              <span class="checkbox-content">
+                <span class="checkbox-title">Numbers</span>
+                <span class="checkbox-sample">0 – 9</span>
+              </span>
+            </label>
+
+            <label class="checkbox-card" for="optSymbols">
+              <input type="checkbox" id="optSymbols" />
+              <span class="checkbox-indicator" aria-hidden="true"></span>
+              <span class="checkbox-content">
+                <span class="checkbox-title">Symbols</span>
+                <span class="checkbox-sample">!@#$%^&*</span>
+              </span>
+            </label>
+
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Generate Button -->
+      <button class="generate-btn" id="generateBtn" aria-label="Generate new password">
+        <span class="generate-btn-text">Generate Password</span>
+        <span class="generate-btn-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <polyline points="1 20 1 14 7 14"></polyline>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+          </svg>
+        </span>
+      </button>
+
+      <!-- Error message -->
+      <p class="error-msg" id="errorMsg" role="alert" aria-live="polite"></p>
+
+    </div><!-- /.card -->
+
+    <footer class="app-footer">
+      <p>Passwords are generated locally — never sent anywhere.</p>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
